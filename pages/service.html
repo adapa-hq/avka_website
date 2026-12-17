@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services — Avka Solutions Private Limited</title>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+<script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            onyx: '#121216',
+            charcoal: '#18181F',
+            gold: {
+              200: '#FEF08A',
+              300: '#F7DF8B',
+              400: '#E6C15A',
+              500: '#D4AF37',
+              600: '#AA8620',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-obsidian overflow-x-hidden">
+
+  <!-- ==================== STICKY HEADER NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3.5 group rounded-xl">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 flex items-center justify-center text-obsidian font-extrabold text-base tracking-tighter shadow-lg shadow-gold-500/20 transition-transform duration-300 group-hover:scale-105">
+            AS
+          </div>
+          <div class="leading-tight">
+            <span class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">AVKA SOLUTIONS</span>
+            <span class="block text-[10px] font-semibold tracking-[0.2em] text-gold-400 uppercase mt-0.5">Private Limited</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+          <a href="#hero" class="hover:text-gold-400 transition-colors rounded-lg px-2 py-1">Overview</a>
+          <a href="#services" class="hover:text-gold-400 transition-colors rounded-lg px-2 py-1">Services</a>
+          <a href="#technologies" class="hover:text-gold-400 transition-colors rounded-lg px-2 py-1">Technologies</a>
+          <a href="#cta" class="hover:text-gold-400 transition-colors rounded-lg px-2 py-1">Contact</a>
+        </nav>
+
+        <!-- Desktop Header CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            data-open-project-modal
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+          >
+            <span>Discuss Your Project</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            class="md:hidden p-3 rounded-xl bg-onyx border border-gold-500/25 text-gold-400 hover:bg-charcoal transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-gold-500/15 space-y-2">
+        <a href="#hero" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-onyx hover:text-gold-400">Overview</a>
+        <a href="#services" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-onyx hover:text-gold-400">Services</a>
+        <a href="#technologies" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-onyx hover:text-gold-400">Technologies</a>
+        <a href="#cta" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-onyx hover:text-gold-400">Contact</a>
+        <button
+          type="button"
+          data-open-project-modal
+          class="w-full mt-2 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-bold text-sm text-center"
+        >
+          Discuss Your Project
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: SERVICES HERO ==================== -->
+  <section id="hero" class="relative overflow-hidden border-b border-gold-500/15">
+    <!-- Subtle Gold Ambient Glow -->
+    <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-10 w-72 h-72 rounded-full bg-gold-600/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-onyx border border-gold-500/35">
+            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+            <span class="text-xs font-bold tracking-[0.2em] text-gold-400 uppercase">WHAT WE DO</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Technology Solutions Designed for
+            <span class="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 bg-clip-text text-transparent">
+              Tomorrow.
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+            We deliver practical technology solutions that help businesses innovate, optimise operations and create better digital experiences.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#services"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-bold text-sm sm:text-base shadow-xl shadow-gold-500/20 hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <span>Explore Our Services</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              data-open-project-modal
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-onyx border border-gold-500/40 text-gold-300 font-semibold text-sm sm:text-base hover:bg-charcoal hover:border-gold-400 transition-all duration-300 cursor-pointer"
+            >
+              <span>Discuss Your Project</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-onyx border border-gold-500/30 p-3 shadow-2xl shadow-black/60">
+            <div class="relative rounded-xl overflow-hidden aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80"
+                alt="Enterprise Digital Architecture"
+                onerror="this.src='https://placehold.co/900x675/121216/D4AF37?text=Enterprise+Tech+Solutions'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl bg-obsidian/85 backdrop-blur-md border border-gold-500/30 px-4 py-3">
+                <div>
+                  <p class="text-xs font-semibold text-gold-400 uppercase tracking-wider">End-to-End Delivery</p>
+                  <p class="text-sm font-bold text-white">6 Core Engineering Practices</p>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-bold">
+                  10+ Tech Stacks
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: MAIN SERVICES (6 CARDS) ==================== -->
+  <section id="services" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      <div>
+        <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">CORE CAPABILITIES</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Our Main Services
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-md">
+        Structured engineering, modern cloud operations, and strategic consulting tailored to your business goals.
+      </p>
+    </div>
+
+    <!-- Six Service Cards Grid (Populated cleanly by JS with Icons, Images, Descriptions & Learn More links) -->
+    <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- ==================== SECTION 3: TECHNOLOGY CAPABILITIES ==================== -->
+  <section id="technologies" class="py-20 sm:py-24 bg-onyx/70 border-y border-gold-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading & Filter Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">CONFIRMED TECH STACK</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Technology Capabilities
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-zinc-400 max-w-xl">
+            Proven, management-approved languages, frameworks, and cloud platforms powering our client deliverables.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="tech-filter-bar" class="flex flex-wrap gap-2">
+          <button type="button" data-tech-filter="All" class="tech-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-gold-500 text-obsidian transition-all cursor-pointer">
+            All (10)
+          </button>
+          <button type="button" data-tech-filter="Frontend" class="tech-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-charcoal text-zinc-300 border border-gold-500/20 hover:border-gold-500/50 transition-all cursor-pointer">
+            Frontend
+          </button>
+          <button type="button" data-tech-filter="Backend" class="tech-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-charcoal text-zinc-300 border border-gold-500/20 hover:border-gold-500/50 transition-all cursor-pointer">
+            Backend
+          </button>
+          <button type="button" data-tech-filter="Cloud & Data" class="tech-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-charcoal text-zinc-300 border border-gold-500/20 hover:border-gold-500/50 transition-all cursor-pointer">
+            Cloud &amp; Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Technology Logo Grid -->
+      <div id="tech-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: CALL TO ACTION (CTA) ==================== -->
+  <section id="cta" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-charcoal via-onyx to-obsidian border border-gold-500/40 px-6 py-14 sm:px-14 sm:py-20 text-center shadow-2xl shadow-gold-500/10">
+      <!-- Decorative Gold Glow Orbs -->
+      <div class="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-gold-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-gold-400/15 blur-3xl"></div>
+
+      <div class="relative max-w-2xl mx-auto space-y-6">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-400 text-xs font-bold tracking-[0.2em] uppercase">
+          START A CONVERSATION
+        </span>
+
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          Let's Turn Your Ideas Into
+          <span class="bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 bg-clip-text text-transparent">
+            Reality.
+          </span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          Have a software roadmap, web platform, mobile app, or cloud transformation in mind? Partner with our team to plan and build it with precision.
+        </p>
+
+        <div class="pt-2">
+          <button
+            type="button"
+            data-open-project-modal
+            class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-300 via-gold-500 to-gold-600 text-obsidian font-extrabold text-base shadow-xl shadow-gold-500/25 hover:brightness-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+          >
+            <span>Discuss Your Project</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-gold-500/15 bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-obsidian font-extrabold text-xs tracking-tighter flex items-center justify-center shadow-md shadow-gold-500/15">AS</span>
+        <div>
+          <span class="font-bold text-white block leading-tight">Avka Solutions Private Limited</span>
+          <span class="text-[11px] text-zinc-500">Practical Technology Solutions</span>
+        </div>
+      </div>
+      <p class="text-xs text-zinc-500">© 2026 Avka Solutions Private Limited. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-xs font-medium">
+        <a href="#hero" class="hover:text-gold-400 transition-colors">Top</a>
+        <a href="#services" class="hover:text-gold-400 transition-colors">Services</a>
+        <a href="#technologies" class="hover:text-gold-400 transition-colors">Technologies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: SERVICE DETAILS ("LEARN MORE") ==================== -->
+  <div id="service-detail-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-onyx border border-gold-500/40 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        id="close-service-modal"
+        aria-label="Close service details"
+        class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-charcoal border border-gold-500/25 text-zinc-300 hover:text-gold-400 flex items-center justify-center cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span id="modal-service-num" class="text-xs font-extrabold tracking-[0.2em] text-gold-400 uppercase">01. SERVICE</span>
+      <h3 id="modal-service-title" class="mt-2 text-2xl font-extrabold text-white">Service Title</h3>
+      <p id="modal-service-desc" class="mt-3 text-sm text-zinc-300 leading-relaxed"></p>
+
+      <div class="mt-6 rounded-xl bg-charcoal/90 border border-gold-500/20 p-4">
+        <p class="text-xs font-bold tracking-wider text-gold-400 uppercase mb-3">Key Deliverables Included</p>
+        <ul id="modal-service-highlights" class="space-y-2 text-sm text-zinc-200"></ul>
+      </div>
+
+      <div class="mt-6 flex flex-wrap justify-end gap-3">
+        <button
+          type="button"
+          id="cancel-service-modal"
+          class="px-5 py-2.5 rounded-xl bg-charcoal border border-zinc-700 text-zinc-300 text-sm font-semibold hover:border-gold-500/40 cursor-pointer"
+        >
+          Close
+        </button>
+        <button
+          type="button"
+          id="modal-enquire-service-btn"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian text-sm font-bold hover:brightness-110 cursor-pointer"
+        >
+          Discuss This Service →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: DISCUSS YOUR PROJECT FORM ==================== -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-onyx border border-gold-500/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button
+        type="button"
+        id="close-project-modal"
+        aria-label="Close project dialog"
+        class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-charcoal border border-gold-500/25 text-zinc-300 hover:text-gold-400 flex items-center justify-center cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span class="text-xs font-bold tracking-[0.2em] text-gold-400 uppercase">PROJECT INQUIRY</span>
+      <h3 class="mt-1.5 text-2xl font-extrabold text-white">Let's Turn Your Ideas Into Reality.</h3>
+      <p class="mt-1.5 text-sm text-zinc-400">Share your requirements and our technical consultants will get back to you.</p>
+
+      <!-- Inline Confirmation Message Box (Replaces browser alert) -->
+      <div id="project-success-box" class="hidden mt-4 rounded-xl bg-emerald-950/80 border border-emerald-500/40 p-4 text-sm text-emerald-200"></div>
+
+      <form id="project-form" class="mt-5 space-y-4">
+        <div>
+          <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Your Name</label>
+          <input
+            id="client-name"
+            type="text"
+            required
+            placeholder="e.g., Rohan Sharma"
+            class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400"
+          />
+        </div>
+
+        <div>
+          <label for="client-email" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Work Email</label>
+          <input
+            id="client-email"
+            type="email"
+            required
+            placeholder="rohan@company.com"
+            class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400"
+          />
+        </div>
+
+        <div>
+          <label for="client-service" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Service Required</label>
+          <select
+            id="client-service"
+            class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400"
+          >
+            <option value="Software Development">01. Software Development</option>
+            <option value="Web Development">02. Web Development</option>
+            <option value="Mobile Application Development">03. Mobile Application Development</option>
+            <option value="Cloud & DevOps Solutions">04. Cloud &amp; DevOps Solutions</option>
+            <option value="AI & Automation">05. AI &amp; Automation</option>
+            <option value="IT Consulting">06. IT Consulting</option>
+          </select>
+          <script src="script.js"></script>
+        </div>
+
+        <div>
+          <label for="client-notes" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Project Brief</label>
+          <textarea
+            id="client-notes"
+            rows="3"
+            required
+            placeholder="Briefly describe your goals, timeline, or workflow requirements..."
+            class="w-full px-4 py-3 rounded-xl bg-charcoal border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-extrabold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all cursor-pointer"
+        >
+          Submit Project Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
