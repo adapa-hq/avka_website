@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us — Avka Solutions Private Limited</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        obsidian: '#09090B',
+                        onyx: '#121216',
+                        charcoal: '#18181F',
+                        gold: {
+                            200: '#FEF08A',
+                            300: '#F7DF8B',
+                            400: '#E6C15A',
+                            500: '#D4AF37',
+                            600: '#AA8620'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link rel="stylesheet" href="contact.css">
+    <script src="contact.js" defer></script>
+</head>
+
+<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold-500/20">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Company Logo -->
+
+                <a href="index.html" class="flex items-center gap-3.5">
+
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 flex items-center justify-center text-obsidian font-extrabold text-base shadow-lg shadow-gold-500/20">
+                        AS
+                    </div>
+
+                    <div class="leading-tight">
+                        <span class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">
+                            AVKA SOLUTIONS
+                        </span>
+
+                        <span class="block text-[10px] font-semibold tracking-[0.2em] text-gold-400 uppercase mt-0.5">
+                            Private Limited
+                        </span>
+                    </div>
+
+                </a>
+
+                <!-- Desktop Navigation -->
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+
+                    <a href="index.html" class="hover:text-gold-400 transition-colors">
+                        Overview
+                    </a>
+
+                    <a href="services.html" class="hover:text-gold-400 transition-colors">
+                        Services
+                    </a>
+
+                    <a href="technologies.html" class="hover:text-gold-400 transition-colors">
+                        Technologies
+                    </a>
+
+                    <a href="contact.html" class="text-gold-400">
+                        Contact
+                    </a>
+
+                </nav>
+
+                <!-- Header Button and Mobile Menu -->
+
+                <div class="flex items-center gap-3">
+
+                    <a href="#enquiry"
+                       class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+
+                        Discuss Your Project →
+
+                    </a>
+
+                    <button type="button"
+                            id="mobile-menu-btn"
+                            aria-label="Toggle Menu"
+                            aria-expanded="false"
+                            class="md:hidden p-3 rounded-xl bg-onyx border border-gold-500/25 text-gold-400">
+
+                        ☰
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Mobile Navigation -->
+
+            <div id="mobile-menu"
+                 class="hidden md:hidden pb-5 pt-2 border-t border-gold-500/15 space-y-2">
+
+                <a href="index.html" class="mobile-link">Overview</a>
+
+                <a href="services.html" class="mobile-link">Services</a>
+
+                <a href="technologies.html" class="mobile-link">Technologies</a>
+
+                <a href="contact.html" class="mobile-link text-gold-400">Contact</a>
+
+                <a href="#enquiry"
+                   class="block mt-3 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm text-center">
+                    Discuss Your Project
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CONTACT HERO ================= -->
+
+    <section class="contact-hero relative overflow-hidden border-b border-gold-500/15">
+
+        <div class="hero-glow"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28 text-center relative">
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-onyx border border-gold-500/35 mb-7">
+
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+
+                <span class="text-xs font-bold tracking-[0.2em] text-gold-400 uppercase">
+                    CONTACT US
+                </span>
+
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight max-w-4xl mx-auto">
+
+                Let's Build Something
+
+                <span class="gold-text">
+                    Meaningful Together.
+                </span>
+
+            </h1>
+
+            <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mx-auto mt-6">
+
+                Have a project in mind? Looking for a technology partner?
+                Let's discuss how we can help bring your ideas to life.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT INFORMATION ================= -->
+
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-14">
+
+            <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
+                GET IN TOUCH
+            </span>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">
+                Contact Information
+            </h2>
+
+            <p class="text-sm sm:text-base text-zinc-400 mt-4">
+                Connect with our team for your technology requirements.
+            </p>
+
+        </div>
+
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+            <!-- Email Card -->
+
+            <div class="contact-card">
+
+                <div class="contact-icon">✉</div>
+
+                <h3>Email Address</h3>
+
+                <p>Reach out to us through our official company email.</p>
+
+                <!-- Add verified company email before publishing -->
+
+            </div>
+
+
+            <!-- Phone Card -->
+
+            <div class="contact-card">
+
+                <div class="contact-icon">☎</div>
+
+                <h3>Phone Number</h3>
+
+                <p>Contact our team for business enquiries and assistance.</p>
+
+                <!-- Add verified business phone number before publishing -->
+
+            </div>
+
+
+            <!-- Location Card -->
+
+            <div class="contact-card">
+
+                <div class="contact-icon">⌖</div>
+
+                <h3>Office Location</h3>
+
+                <p>Visit our approved company office location.</p>
+
+                <!-- Add approved office address before publishing -->
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ENQUIRY FORM ================= -->
+
+    <section id="enquiry" class="py-20 bg-onyx/70 border-y border-gold-500/15">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+
+                <!-- Left Content -->
+
+                <div class="pt-5">
+
+                    <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
+                        START A CONVERSATION
+                    </span>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-4 leading-tight">
+
+                        Tell Us About Your
+
+                        <span class="gold-text">
+                            Project.
+                        </span>
+
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mt-6 max-w-lg">
+
+                        Have an idea or business requirement?
+                        Share your project details with us.
+                        Our team would be happy to discuss your requirements.
+
+                    </p>
+
+                    <div class="mt-10 space-y-5">
+
+                        <div class="flex items-center gap-3">
+
+                            <span class="text-gold-400 text-xl">✓</span>
+
+                            <p class="text-sm text-zinc-300">
+                                Professional technology solutions
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <span class="text-gold-400 text-xl">✓</span>
+
+                            <p class="text-sm text-zinc-300">
+                                Dedicated project consultation
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <span class="text-gold-400 text-xl">✓</span>
+
+                            <p class="text-sm text-zinc-300">
+                                Solutions tailored to business needs
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right Form -->
+
+                <div class="form-container">
+
+                    <form id="contact-form" novalidate>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                            <div>
+                                <label for="fullName">Full Name *</label>
+
+                                <input type="text"
+                                       id="fullName"
+                                       placeholder="Enter your full name">
+
+                                <small id="name-error"></small>
+                            </div>
+
+
+                            <div>
+                                <label for="email">Email Address *</label>
+
+                                <input type="email"
+                                       id="email"
+                                       placeholder="Enter your email">
+
+                                <small id="email-error"></small>
+                            </div>
+
+
+                            <div>
+                                <label for="phone">Phone Number *</label>
+
+                                <input type="tel"
+                                       id="phone"
+                                       placeholder="Enter phone number">
+
+                                <small id="phone-error"></small>
+                            </div>
+
+
+                            <div>
+                                <label for="company">Company Name *</label>
+
+                                <input type="text"
+                                       id="company"
+                                       placeholder="Enter company name">
+
+                                <small id="company-error"></small>
+                            </div>
+
+
+                            <div class="sm:col-span-2">
+
+                                <label for="service">
+                                    Service Interested In *
+                                </label>
+
+                                <select id="service">
+
+                                    <option value="">Select a service</option>
+
+                                    <option value="Software Development">
+                                        Software Development
+                                    </option>
+
+                                    <option value="Web Development">
+                                        Web Development
+                                    </option>
+
+                                    <option value="Mobile Application Development">
+                                        Mobile Application Development
+                                    </option>
+
+                                    <option value="Cloud & DevOps Solutions">
+                                        Cloud & DevOps Solutions
+                                    </option>
+
+                                    <option value="AI & Automation">
+                                        AI & Automation
+                                    </option>
+
+                                    <option value="IT Consulting">
+                                        IT Consulting
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                                <small id="service-error"></small>
+
+                            </div>
+
+
+                            <div class="sm:col-span-2">
+
+                                <label for="description">
+                                    Project Description *
+                                </label>
+
+                                <textarea id="description"
+                                          rows="5"
+                                          placeholder="Tell us about your project and requirements..."></textarea>
+
+                                <small id="description-error"></small>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit" class="submit-btn">
+
+                            Submit Enquiry →
+
+                        </button>
+
+                        <p id="form-message" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LOCATION ================= -->
+
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-10">
+
+            <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
+                FIND US
+            </span>
+
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">
+                Our Location
+            </h2>
+
+            <p class="text-sm text-zinc-400 mt-3">
+                Visit our office and connect with our team.
+            </p>
+
+        </div>
+
+        <div class="map-container">
+
+            <p>
+                Google Maps integration will be added after confirming
+                the official company address.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="border-t border-gold-500/15 bg-obsidian py-10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm text-zinc-400">
+
+            <!-- Footer Logo -->
+
+            <div class="flex items-center gap-3">
+
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-obsidian font-extrabold text-xs flex items-center justify-center">
+                    AS
+                </span>
+
+                <div>
+
+                    <span class="font-bold text-white block">
+                        Avka Solutions Private Limited
+                    </span>
+
+                    <span class="text-[11px] text-zinc-500">
+                        Practical Technology Solutions
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="text-xs text-zinc-500">
+                © 2026 Avka Solutions Private Limited. All rights reserved.
+            </p>
+
+
+            <div class="flex items-center gap-6 text-xs font-medium">
+
+                <a href="index.html" class="hover:text-gold-400">
+                    Overview
+                </a>
+
+                <a href="services.html" class="hover:text-gold-400">
+                    Services
+                </a>
+
+                <a href="contact.html" class="text-gold-400">
+                    Contact
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+
