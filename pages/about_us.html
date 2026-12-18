@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AVKA Solutions | About Us</title>
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b18;
+            color: white;
+        }
+
+        /* NAVIGATION BAR */
+
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            background: #10162b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #e9bd62;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e9bd62;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 27px;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 580px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.65)
+                ),
+                url("images/company-bg.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #f2cb75;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #eeeeee;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: #e9bd62;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* COMMON SECTION */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            color: #e9bd62;
+            margin-bottom: 25px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #c5c9d5;
+            line-height: 1.8;
+            max-width: 850px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            background: #10162b;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #c5c9d5;
+            line-height: 1.9;
+            font-size: 17px;
+            margin-top: 20px;
+        }
+
+        /* MISSION AND VISION */
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 45px;
+        }
+
+        .info-card {
+            background: #151d36;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #353b50;
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            border-color: #e9bd62;
+        }
+
+        .info-card h3 {
+            color: #e9bd62;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .info-card p {
+            color: #c5c9d5;
+            line-height: 1.8;
+        }
+
+        /* CORE VALUES */
+
+        .values {
+            background: #10162b;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 45px;
+        }
+
+        .value-card {
+            background: #1a2340;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            background: #263252;
+        }
+
+        .value-card .symbol {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            color: #e9bd62;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: #c5c9d5;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact {
+            text-align: center;
+            background: #080b18;
+        }
+
+        .contact p {
+            color: #c5c9d5;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .contact button {
+            margin-top: 25px;
+            padding: 14px 32px;
+            background: #e9bd62;
+            color: #080b18;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10162b;
+            text-align: center;
+            padding: 25px;
+            color: #aeb4c5;
+            border-top: 1px solid #30364a;
+        }
+
+        /* ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: #10162b;
+                padding: 20px;
+                text-align: center;
+            }
+
+            nav.active {
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .values-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .values-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+        }
+        /* ===== AVKA WEBSITE ANIMATIONS ===== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hero heading */
+.hero h1 {
+    animation: headingEntry 1.5s ease forwards;
+}
+
+/* Hero paragraph */
+.hero p {
+    animation: paragraphEntry 2s ease forwards;
+}
+
+/* Hero button */
+.hero button {
+    animation: buttonEntry 2.5s ease forwards;
+    box-shadow: 0 0 12px #e9bd62;
+}
+
+.hero button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #e9bd62;
+}
+
+/* Heading animation */
+@keyframes headingEntry {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Paragraph animation */
+@keyframes paragraphEntry {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Button animation */
+@keyframes buttonEntry {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card animations */
+.info-card,
+.value-card {
+    transition: all 0.5s ease;
+}
+
+.info-card:hover,
+.value-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 10px 25px rgba(233, 189, 98, 0.3);
+}
+
+/* Golden background glow */
+@keyframes goldenGlow {
+    from {
+        box-shadow: inset 0 0 15px #d4a64a;
+    }
+    to {
+        box-shadow: inset 0 0 65px #d4a64a;
+    }
+}
+
+.hero {
+    animation: goldenGlow 4s ease-in-out infinite alternate;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">AVKA Solutions</div>
+
+        <button class="menu-btn" id="menuBtn"
+            aria-label="Open navigation menu">
+            ☰
+        </button>
+
+        <nav id="navbar">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About Us</a>
+
+            <a href="#mission">Mission & Vision</a>
+
+            <a href="#values">Our Values</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Engineering Possibilities.
+                Empowering Progress.
+            </h1>
+
+            <p>
+                Welcome to AVKA Solutions.
+
+                We believe in innovation, creativity
+                and technology to build a better
+                digital future.
+            </p>
+
+            <button onclick="scrollToAbout()">
+                Discover More
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US SECTION -->
+
+    <section class="about" id="about">
+
+        <div class="about-content reveal">
+
+            <h2 class="section-title">
+                About AVKA Solutions
+            </h2>
+
+            <p>
+                AVKA Solutions is an IT and software
+                solutions company focused on delivering
+                innovative and reliable digital solutions.
+            </p>
+
+            <p>
+                We aim to help businesses grow through
+                modern technology, creative thinking
+                and effective digital transformation.
+                Our focus is on providing quality,
+                building strong relationships and
+                creating meaningful solutions.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+
+    <section id="mission">
+
+        <h2 class="section-title reveal">
+            Our Mission & Vision
+        </h2>
+
+        <div class="mission-vision">
+
+            <div class="info-card reveal">
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To deliver innovative, reliable and
+                    effective technology solutions that
+                    help businesses achieve their goals
+                    and create lasting value.
+                </p>
+
+            </div>
+
+
+            <div class="info-card reveal">
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To become a trusted technology
+                    partner recognized for innovation,
+                    excellence and empowering a
+                    smarter digital future.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CORE VALUES -->
+
+    <section class="values" id="values">
+
+        <h2 class="section-title reveal">
+            Our Core Values
+        </h2>
+
+        <p class="section-description reveal">
+            Our values guide everything we do
+            and define how we work.
+        </p>
+
+        <div class="values-container">
+
+            <div class="value-card reveal">
+
+                <div class="symbol">💡</div>
+
+                <h3>Innovation</h3>
+
+                <p>
+                    We encourage creativity and
+                    new ideas to develop better
+                    technology solutions.
+                </p>
+
+            </div>
+
+
+            <div class="value-card reveal">
+
+                <div class="symbol">🤝</div>
+
+                <h3>Integrity</h3>
+
+                <p>
+                    We believe in honesty,
+                    transparency and building
+                    trust with everyone.
+                </p>
+
+            </div>
+
+
+            <div class="value-card reveal">
+
+                <div class="symbol">⭐</div>
+
+                <h3>Excellence</h3>
+
+                <p>
+                    We are committed to quality
+                    and continuous improvement
+                    in everything we do.
+                </p>
+
+            </div>
+
+
+            <div class="value-card reveal">
+
+                <div class="symbol">🌐</div>
+
+                <h3>Collaboration</h3>
+
+                <p>
+                    We work together, share ideas
+                    and achieve success through
+                    teamwork.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+
+        <div class="reveal">
+
+            <h2 class="section-title">
+                Connect With Us
+            </h2>
+
+            <p>
+                Let's create innovative solutions
+                and build a better digital future together.
+            </p>
+
+            <button onclick="contactUs()">
+                Get In Touch
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 AVKA Solutions.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Engineering Possibilities.
+            Empowering Progress.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // SCROLL TO ABOUT SECTION
+
+        function scrollToAbout() {
+
+            document.getElementById("about")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        // CONTACT BUTTON
+
+        function contactUs() {
+
+            alert(
+                "Thank you for your interest in AVKA Solutions! Please connect with our team."
+            );
+
+        }
+
+
+        // MOBILE MENU
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navbar =
+            document.getElementById("navbar");
+
+        menuBtn.addEventListener("click", function() {
+
+            navbar.classList.toggle("active");
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        const navLinks =
+            document.querySelectorAll("nav a");
+
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navbar.classList.remove("active");
+
+            });
+
+        });
+
+
+        // SCROLL ANIMATION
+
+        const observer = new IntersectionObserver(
+            function(entries) {
+
+                entries.forEach(function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+
+        document.querySelectorAll(".reveal")
+            .forEach(function(element) {
+
+                observer.observe(element);
+
+            });
+
+    </script>
+
+</body>
+
+</html>
