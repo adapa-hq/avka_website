@@ -1,456 +1,467 @@
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contact Us — Avka Solutions Private Limited</title>
+    <title>Contact Us | Avka Solutions Private Limited</title>
+    <meta name="description" content="Connect with Avka Solutions Private Limited for professional technology solutions, project enquiries and business requirements.">
 
-    <!-- Google Font: Inter -->
+    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    },
-                    colors: {
-                        obsidian: '#09090B',
-                        onyx: '#121216',
-                        charcoal: '#18181F',
-                        gold: {
-                            200: '#FEF08A',
-                            300: '#F7DF8B',
-                            400: '#E6C15A',
-                            500: '#D4AF37',
-                            600: '#AA8620'
-                        }
-                    }
-                }
-            }
-        };
-    </script>
-
+    <!-- CSS -->
     <link rel="stylesheet" href="contact.css">
+
+    <!-- JavaScript -->
     <script src="contact.js" defer></script>
 </head>
 
-<body class="bg-obsidian text-zinc-100 font-sans antialiased overflow-x-hidden">
+<body>
 
-    <!-- ================= HEADER ================= -->
+    <!-- HEADER -->
+    <header class="header">
+        <div class="nav-container">
 
-    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold-500/20">
+            <a href="index.html" class="brand">
+                <img src="logo.png" alt="Avka Solutions Logo" class="brand-logo">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="flex items-center justify-between h-20">
-
-                <!-- Company Logo -->
-
-                <a href="index.html" class="flex items-center gap-3.5">
-
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 flex items-center justify-center text-obsidian font-extrabold text-base shadow-lg shadow-gold-500/20">
-                        AS
-                    </div>
-
-                    <div class="leading-tight">
-                        <span class="text-base sm:text-lg font-extrabold tracking-wide text-white uppercase">
-                            AVKA SOLUTIONS
-                        </span>
-
-                        <span class="block text-[10px] font-semibold tracking-[0.2em] text-gold-400 uppercase mt-0.5">
-                            Private Limited
-                        </span>
-                    </div>
-
-                </a>
-
-                <!-- Desktop Navigation -->
-
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
-
-                    <a href="index.html" class="hover:text-gold-400 transition-colors">
-                        Overview
-                    </a>
-
-                    <a href="services.html" class="hover:text-gold-400 transition-colors">
-                        Services
-                    </a>
-
-                    <a href="technologies.html" class="hover:text-gold-400 transition-colors">
-                        Technologies
-                    </a>
-
-                    <a href="contact.html" class="text-gold-400">
-                        Contact
-                    </a>
-
-                </nav>
-
-                <!-- Header Button and Mobile Menu -->
-
-                <div class="flex items-center gap-3">
-
-                    <a href="#enquiry"
-                       class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-obsidian font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
-
-                        Discuss Your Project →
-
-                    </a>
-
-                    <button type="button"
-                            id="mobile-menu-btn"
-                            aria-label="Toggle Menu"
-                            aria-expanded="false"
-                            class="md:hidden p-3 rounded-xl bg-onyx border border-gold-500/25 text-gold-400">
-
-                        ☰
-
-                    </button>
-
+                <div class="brand-name">
+                    <strong>AVKA SOLUTIONS</strong>
+                    <span>PRIVATE LIMITED</span>
                 </div>
+            </a>
 
-            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Overview</a>
+                <a href="services.html">Services</a>
+                <a href="technologies.html">Technologies</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
 
-            <!-- Mobile Navigation -->
+            <a href="#enquiry" class="header-cta">
+                Discuss Your Project
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
 
-            <div id="mobile-menu"
-                 class="hidden md:hidden pb-5 pt-2 border-t border-gold-500/15 space-y-2">
-
-                <a href="index.html" class="mobile-link">Overview</a>
-
-                <a href="services.html" class="mobile-link">Services</a>
-
-                <a href="technologies.html" class="mobile-link">Technologies</a>
-
-                <a href="contact.html" class="mobile-link text-gold-400">Contact</a>
-
-                <a href="#enquiry"
-                   class="block mt-3 px-5 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian font-bold text-sm text-center">
-                    Discuss Your Project
-                </a>
-
-            </div>
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
         </div>
-
     </header>
 
 
-    <!-- ================= CONTACT HERO ================= -->
+    <main>
 
-    <section class="contact-hero relative overflow-hidden border-b border-gold-500/15">
+        <!-- HERO SECTION -->
+        <section class="hero-section">
 
-        <div class="hero-glow"></div>
+            <div class="hero-glow"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28 text-center relative">
+            <div class="hero-content">
 
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-onyx border border-gold-500/35 mb-7">
-
-                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
-
-                <span class="text-xs font-bold tracking-[0.2em] text-gold-400 uppercase">
-                    CONTACT US
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    CONTACT AVKA SOLUTIONS
                 </span>
 
-            </div>
+                <h1>
+                    Let's Build Something
+                    <span>Meaningful Together.</span>
+                </h1>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight max-w-4xl mx-auto">
+                <p>
+                    Have a project in mind? Looking for a technology partner?
+                    Let's discuss how we can help bring your ideas to life
+                    through innovative and professional technology solutions.
+                </p>
 
-                Let's Build Something
+                <div class="hero-actions">
 
-                <span class="gold-text">
-                    Meaningful Together.
-                </span>
+                    <a href="#enquiry" class="gold-button">
+                        Start a Conversation
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
 
-            </h1>
+                    <a href="#contact-info" class="outline-button">
+                        Explore Contact Details
+                    </a>
 
-            <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mx-auto mt-6">
-
-                Have a project in mind? Looking for a technology partner?
-                Let's discuss how we can help bring your ideas to life.
-
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= CONTACT INFORMATION ================= -->
-
-    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="text-center mb-14">
-
-            <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
-                GET IN TOUCH
-            </span>
-
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">
-                Contact Information
-            </h2>
-
-            <p class="text-sm sm:text-base text-zinc-400 mt-4">
-                Connect with our team for your technology requirements.
-            </p>
-
-        </div>
-
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-
-            <!-- Email Card -->
-
-            <div class="contact-card">
-
-                <div class="contact-icon">✉</div>
-
-                <h3>Email Address</h3>
-
-                <p>Reach out to us through our official company email.</p>
-
-                <!-- Add verified company email before publishing -->
+                </div>
 
             </div>
 
-
-            <!-- Phone Card -->
-
-            <div class="contact-card">
-
-                <div class="contact-icon">☎</div>
-
-                <h3>Phone Number</h3>
-
-                <p>Contact our team for business enquiries and assistance.</p>
-
-                <!-- Add verified business phone number before publishing -->
-
+            <div class="hero-bottom">
+                <span>INNOVATION</span>
+                <span class="hero-dot"></span>
+                <span>TECHNOLOGY</span>
+                <span class="hero-dot"></span>
+                <span>GROWTH</span>
             </div>
 
-
-            <!-- Location Card -->
-
-            <div class="contact-card">
-
-                <div class="contact-icon">⌖</div>
-
-                <h3>Office Location</h3>
-
-                <p>Visit our approved company office location.</p>
-
-                <!-- Add approved office address before publishing -->
-
-            </div>
-
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- ================= ENQUIRY FORM ================= -->
+        <!-- HAVE AN IDEA SECTION -->
+        <section class="idea-section">
 
-    <section id="enquiry" class="py-20 bg-onyx/70 border-y border-gold-500/15">
+            <div class="idea-container">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="idea-left">
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+                    <span class="section-tag">LET'S CREATE SOMETHING GREAT</span>
 
-                <!-- Left Content -->
-
-                <div class="pt-5">
-
-                    <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
-                        START A CONVERSATION
-                    </span>
-
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mt-4 leading-tight">
-
-                        Tell Us About Your
-
-                        <span class="gold-text">
-                            Project.
-                        </span>
-
+                    <h2>
+                        Have an Idea or
+                        <span>Business Requirement?</span>
                     </h2>
 
-                    <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mt-6 max-w-lg">
+                </div>
 
-                        Have an idea or business requirement?
-                        Share your project details with us.
-                        Our team would be happy to discuss your requirements.
+                <div class="idea-right">
 
+                    <p>
+                        Every great solution begins with a conversation.
+                        Whether you are planning a new digital project,
+                        improving an existing system, or exploring new
+                        business opportunities, Avka Solutions is ready
+                        to understand your requirements.
                     </p>
 
-                    <div class="mt-10 space-y-5">
+                    <p>
+                        We create professional technology solutions
+                        focused on innovation, functionality and
+                        meaningful business outcomes.
+                    </p>
 
-                        <div class="flex items-center gap-3">
+                    <a href="#enquiry" class="text-link">
+                        Tell Us About Your Idea
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
 
-                            <span class="text-gold-400 text-xl">✓</span>
+                </div>
 
-                            <p class="text-sm text-zinc-300">
-                                Professional technology solutions
-                            </p>
+            </div>
 
+        </section>
+
+
+        <!-- CONTACT INFORMATION -->
+        <section class="contact-section" id="contact-info">
+
+            <div class="section-heading">
+
+                <span class="section-tag">GET IN TOUCH</span>
+
+                <h2>
+                    Start a
+                    <span>Conversation</span>
+                </h2>
+
+                <p>
+                    Have an idea, question or business requirement?
+                    Choose your preferred way to connect with us.
+                </p>
+
+            </div>
+
+
+            <div class="contact-grid">
+
+                <!-- EMAIL CARD -->
+                <a href="mailto:avkasolutionspvtltd@gmail.com"
+                   class="contact-card">
+
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <i class="fa-regular fa-envelope"></i>
                         </div>
 
-                        <div class="flex items-center gap-3">
+                        <span class="card-number">01</span>
+                    </div>
 
-                            <span class="text-gold-400 text-xl">✓</span>
+                    <h3>Email Address</h3>
 
-                            <p class="text-sm text-zinc-300">
-                                Dedicated project consultation
-                            </p>
+                    <p>
+                        Send your questions, project details
+                        and business enquiries to our team.
+                    </p>
 
+                    <span class="card-detail">
+                        avkasolutionspvtltd@gmail.com
+                    </span>
+
+                    <span class="card-action">
+                        Send an Email
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- PHONE CARD -->
+                <a href="tel:+916301504741"
+                   class="contact-card">
+
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-phone"></i>
                         </div>
 
-                        <div class="flex items-center gap-3">
+                        <span class="card-number">02</span>
+                    </div>
 
-                            <span class="text-gold-400 text-xl">✓</span>
+                    <h3>Phone Number</h3>
 
-                            <p class="text-sm text-zinc-300">
-                                Solutions tailored to business needs
-                            </p>
+                    <p>
+                        Connect with us directly to discuss
+                        your requirements and enquiries.
+                    </p>
 
+                    <span class="card-detail">
+                        6301-504741
+                    </span>
+
+                    <span class="card-action">
+                        Call Our Team
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </span>
+
+                </a>
+
+
+                <!-- LOCATION CARD -->
+                <a href="https://www.google.com/maps/search/?api=1&query=Sri+Krishna+Nagar%2C+Yousufguda%2C+Khairatabad%2C+Hyderabad%2C+Telangana+500045"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card">
+
+                    <div class="card-top">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-location-dot"></i>
                         </div>
 
+                        <span class="card-number">03</span>
+                    </div>
+
+                    <h3>Office Location</h3>
+
+                    <p>
+                        Find our office in Hyderabad.
+                        We look forward to connecting with you.
+                    </p>
+
+                    <span class="card-detail">
+                        Sri Krishna Nagar, Yousufguda,
+                        Hyderabad - 500045
+                    </span>
+
+                    <span class="card-action">
+                        View Location
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENQUIRY FORM -->
+        <section class="enquiry-section" id="enquiry">
+
+            <div class="enquiry-layout">
+
+                <div class="enquiry-intro">
+
+                    <span class="section-tag">YOUR NEXT STEP STARTS HERE</span>
+
+                    <h2>
+                        Tell Us About
+                        <span>Your Project.</span>
+                    </h2>
+
+                    <p>
+                        Have something exciting in mind?
+                        Share your requirements with us.
+                        Our team would love to understand your
+                        vision and explore how we can help.
+                    </p>
+
+                    <div class="enquiry-note">
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <span>
+                            Share your details and project requirements
+                            through our enquiry form.
+                        </span>
+                    </div>
+
+                    <div class="enquiry-contact">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <div>
+                            <span>Prefer email?</span>
+                            <a href="mailto:avkasolutionspvtltd@gmail.com">
+                                avkasolutionspvtltd@gmail.com
+                            </a>
+                        </div>
                     </div>
 
                 </div>
 
 
-                <!-- Right Form -->
-
                 <div class="form-container">
 
-                    <form id="contact-form" novalidate>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
-                            <div>
-                                <label for="fullName">Full Name *</label>
-
-                                <input type="text"
-                                       id="fullName"
-                                       placeholder="Enter your full name">
-
-                                <small id="name-error"></small>
-                            </div>
+                    <div class="form-heading">
+                        <span class="form-step">PROJECT ENQUIRY</span>
+                        <h3>Let's Talk Business</h3>
+                        <p>Fields marked with * are required.</p>
+                    </div>
 
 
-                            <div>
-                                <label for="email">Email Address *</label>
+                    <form id="contactForm" novalidate>
 
-                                <input type="email"
-                                       id="email"
-                                       placeholder="Enter your email">
+                        <div class="form-grid">
 
-                                <small id="email-error"></small>
-                            </div>
-
-
-                            <div>
-                                <label for="phone">Phone Number *</label>
-
-                                <input type="tel"
-                                       id="phone"
-                                       placeholder="Enter phone number">
-
-                                <small id="phone-error"></small>
-                            </div>
-
-
-                            <div>
-                                <label for="company">Company Name *</label>
-
-                                <input type="text"
-                                       id="company"
-                                       placeholder="Enter company name">
-
-                                <small id="company-error"></small>
-                            </div>
-
-
-                            <div class="sm:col-span-2">
-
-                                <label for="service">
-                                    Service Interested In *
+                            <!-- FULL NAME -->
+                            <div class="form-group">
+                                <label for="fullName">
+                                    Full Name <span>*</span>
                                 </label>
 
-                                <select id="service">
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required
+                                >
 
-                                    <option value="">Select a service</option>
+                                <small id="nameError" class="error-message"></small>
+                            </div>
 
-                                    <option value="Software Development">
-                                        Software Development
-                                    </option>
 
-                                    <option value="Web Development">
-                                        Web Development
-                                    </option>
+                            <!-- EMAIL -->
+                            <div class="form-group">
+                                <label for="email">
+                                    Email Address <span>*</span>
+                                </label>
 
-                                    <option value="Mobile Application Development">
-                                        Mobile Application Development
-                                    </option>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email address"
+                                    autocomplete="email"
+                                    required
+                                >
 
-                                    <option value="Cloud & DevOps Solutions">
-                                        Cloud & DevOps Solutions
-                                    </option>
+                                <small id="emailError" class="error-message"></small>
+                            </div>
 
-                                    <option value="AI & Automation">
-                                        AI & Automation
-                                    </option>
 
-                                    <option value="IT Consulting">
-                                        IT Consulting
-                                    </option>
+                            <!-- PHONE -->
+                            <div class="form-group">
+                                <label for="phone">
+                                    Phone Number <span>*</span>
+                                </label>
 
-                                    <option value="Other">
-                                        Other
-                                    </option>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Enter your phone number"
+                                    autocomplete="tel"
+                                    required
+                                >
+
+                                <small id="phoneError" class="error-message"></small>
+                            </div>
+
+
+                            <!-- COMPANY -->
+                            <div class="form-group">
+                                <label for="company">
+                                    Company Name <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="company"
+                                    name="company"
+                                    placeholder="Enter your company name"
+                                    autocomplete="organization"
+                                    required
+                                >
+
+                                <small id="companyError" class="error-message"></small>
+                            </div>
+
+
+                            <!-- SERVICE -->
+                            <div class="form-group">
+                                <label for="service">
+                                    Service Interested In <span>*</span>
+                                </label>
+
+                                <select id="service" name="service" required>
+
+                                    <option value="">Choose a service</option>
+                                    <option value="Web Development">Web Development</option>
+                                    <option value="App Development">App Development</option>
+                                    <option value="UI/UX Design">UI/UX Design</option>
+                                    <option value="Cloud Solutions">Cloud Solutions</option>
+                                    <option value="Data Analytics">Data Analytics</option>
+                                    <option value="Other">Other</option>
 
                                 </select>
 
-                                <small id="service-error"></small>
-
+                                <small id="serviceError" class="error-message"></small>
                             </div>
 
 
-                            <div class="sm:col-span-2">
-
+                            <!-- PROJECT DESCRIPTION -->
+                            <div class="form-group full-width">
                                 <label for="description">
-                                    Project Description *
+                                    Project Description <span>*</span>
                                 </label>
 
-                                <textarea id="description"
-                                          rows="5"
-                                          placeholder="Tell us about your project and requirements..."></textarea>
+                                <textarea
+                                    id="description"
+                                    name="description"
+                                    rows="5"
+                                    placeholder="Tell us about your project, goals and requirements..."
+                                    required
+                                ></textarea>
 
-                                <small id="description-error"></small>
-
+                                <small id="descriptionError" class="error-message"></small>
                             </div>
 
                         </div>
 
 
-                        <button type="submit" class="submit-btn">
+                        <div class="submit-area">
 
-                            Submit Enquiry →
+                            <button type="submit" class="submit-button">
+                                Submit Enquiry
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
 
-                        </button>
+                            <p id="formMessage" role="status" aria-live="polite"></p>
 
-                        <p id="form-message" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+                        </div>
 
                     </form>
 
@@ -458,92 +469,159 @@
 
             </div>
 
-        </div>
-
-    </section>
+        </section>
 
 
-    <!-- ================= LOCATION ================= -->
+        <!-- FIND US SECTION -->
+        <section class="find-section" id="find-us">
 
-    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-heading">
 
-        <div class="text-center mb-10">
+                <span class="section-tag">OUR LOCATION</span>
 
-            <span class="text-xs font-bold tracking-[0.22em] text-gold-400 uppercase">
-                FIND US
-            </span>
+                <h2>
+                    Find <span>Us</span>
+                </h2>
 
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">
-                Our Location
-            </h2>
+                <p>
+                    We are located in Hyderabad, Telangana.
+                    Find our office location on the map below.
+                </p>
 
-            <p class="text-sm text-zinc-400 mt-3">
-                Visit our office and connect with our team.
-            </p>
-
-        </div>
-
-        <div class="map-container">
-
-            <p>
-                Google Maps integration will be added after confirming
-                the official company address.
-            </p>
-
-        </div>
-
-    </section>
+            </div>
 
 
-    <!-- ================= FOOTER ================= -->
+            <div class="location-container">
 
-    <footer class="border-t border-gold-500/15 bg-obsidian py-10">
+                <div class="location-details">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm text-zinc-400">
+                    <div class="location-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
 
-            <!-- Footer Logo -->
+                    <span class="section-tag">VISIT OUR OFFICE</span>
 
-            <div class="flex items-center gap-3">
+                    <h3>Avka Solutions Private Limited</h3>
 
-                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 text-obsidian font-extrabold text-xs flex items-center justify-center">
-                    AS
-                </span>
+                    <p>
+                        Sri Krishna Nagar, Yousufguda,
+                        Khairatabad, Hyderabad,
+                        Telangana - 500045.
+                    </p>
 
-                <div>
+                    <div class="location-divider"></div>
 
-                    <span class="font-bold text-white block">
-                        Avka Solutions Private Limited
-                    </span>
+                    <div class="location-contact">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+916301504741">6301-504741</a>
+                    </div>
 
-                    <span class="text-[11px] text-zinc-500">
-                        Practical Technology Solutions
-                    </span>
+                    <div class="location-contact">
+                        <i class="fa-regular fa-envelope"></i>
+                        <a href="mailto:avkasolutionspvtltd@gmail.com">
+                            avkasolutionspvtltd@gmail.com
+                        </a>
+                    </div>
+
+                    <a
+                        class="map-button"
+                        href="https://www.google.com/maps/search/?api=1&query=Sri+Krishna+Nagar%2C+Yousufguda%2C+Khairatabad%2C+Hyderabad%2C+Telangana+500045"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Get Directions
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="map-container">
+
+                    <iframe
+                        src="https://maps.google.com/maps?q=Sri%20Krishna%20Nagar%2C%20Yousufguda%2C%20Khairatabad%2C%20Hyderabad%2C%20Telangana%20500045&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        title="Avka Solutions office location in Hyderabad"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
 
                 </div>
 
             </div>
 
+        </section>
 
-            <p class="text-xs text-zinc-500">
-                © 2026 Avka Solutions Private Limited. All rights reserved.
-            </p>
+    </main>
 
 
-            <div class="flex items-center gap-6 text-xs font-medium">
+    <!-- FOOTER -->
+    <footer class="footer">
 
-                <a href="index.html" class="hover:text-gold-400">
-                    Overview
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+                    <img src="logo.png" alt="Avka Solutions Logo" class="brand-logo">
+
+                    <div class="brand-name">
+                        <strong>AVKA SOLUTIONS</strong>
+                        <span>PRIVATE LIMITED</span>
+                    </div>
                 </a>
 
-                <a href="services.html" class="hover:text-gold-400">
-                    Services
-                </a>
-
-                <a href="contact.html" class="text-gold-400">
-                    Contact
-                </a>
+                <p>
+                    Creating professional technology solutions
+                    that support innovation, business growth
+                    and meaningful digital experiences.
+                </p>
 
             </div>
+
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Overview</a>
+                <a href="services.html">Services</a>
+                <a href="technologies.html">Technologies</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h4>Contact Information</h4>
+
+                <a href="mailto:avkasolutionspvtltd@gmail.com">
+                    <i class="fa-regular fa-envelope"></i>
+                    Email Us
+                </a>
+
+                <a href="tel:+916301504741">
+                    <i class="fa-solid fa-phone"></i>
+                    6301-504741
+                </a>
+
+                <a href="#find-us">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Find Our Office
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Avka Solutions Private Limited.
+                All Rights Reserved.
+            </p>
+
+            <a href="#top" class="back-to-top">
+                Back to Top
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
 
         </div>
 
@@ -551,4 +629,3 @@
 
 </body>
 </html>
-
