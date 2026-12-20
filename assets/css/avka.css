@@ -1,0 +1,143 @@
+:root {
+  --brand-black: #09090B;
+  --brand-surface: #121216;
+  --brand-gold: #D4AF37;
+  --brand-gold-light: #E6C15A;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--brand-black); }
+::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-gold); }
+
+.avka-logo-mark {
+  object-fit: cover;
+  object-position: 14% 48%;
+  transform: scale(1.42);
+  transform-origin: left center;
+}
+
+.avka-bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #171510 0%, #09090B 60%);
+}
+
+.avka-aurora {
+  position: absolute;
+  width: 68vmax;
+  height: 68vmax;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+
+.avka-aurora--gold {
+  top: -25vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, #E6C15A 0%, #D4AF37 45%, transparent 72%);
+}
+
+.avka-aurora--bronze {
+  bottom: -30vmax;
+  right: -15vmax;
+  background: radial-gradient(circle, #D4AF37 0%, #AA8620 45%, transparent 72%);
+  animation-delay: -9s;
+}
+
+.avka-grid-scan {
+  position: absolute;
+  inset: -100%;
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gridDrift 28s linear infinite;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+  100% { transform: translate3d(-4vw, 7vh, 0) scale(0.96); }
+}
+
+@keyframes gridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(64px, 64px, 0); }
+}
+
+.bg-grid-gold {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.gold-shimmer {
+  background: linear-gradient(110deg, #AA8620 0%, #F3D98B 28%, #D4AF37 52%, #FFF1B8 76%, #AA8620 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 220% center; }
+}
+
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 52%, #AA8620 100%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 30px -8px rgba(212, 175, 55, 0.45);
+}
+
+.spotlight-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 24, 31, 0.92), rgba(18, 18, 22, 0.98));
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 193, 90, 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.spotlight-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(230, 193, 90, 0.65);
+  box-shadow: 0 20px 45px -15px rgba(212, 175, 55, 0.2);
+}
+.spotlight-card:hover::before { opacity: 1; }
+
+.page-enter { animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nav-link.is-active {
+  color: #E6C15A;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.avka-footer-title { font-size: 1.125rem; line-height: 1.4; }
+.avka-footer-link  { font-size: 0.95rem; line-height: 1.5; }
+.avka-footer-copy  { font-size: 0.9rem; line-height: 1.5; }

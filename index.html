@@ -1,11 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avka Solutions Pvt. Ltd. — Enterprise Engineering</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            obsidian: '#09090B',
+            onyx: '#121216',
+            charcoal: '#18181F',
+            gold: { 300: '#F3D98B', 400: '#E6C15A', 500: '#D4AF37', 600: '#AA8620' },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/css/avka.css" />
 </head>
-<body>
-    <h1>AVKA SOLUTION PVT LTD</h1>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-obsidian overflow-x-hidden">
+
+  <!-- Animated Background -->
+  <div class="avka-bg-stage" aria-hidden="true">
+    <div class="avka-aurora avka-aurora--gold"></div>
+    <div class="avka-aurora avka-aurora--bronze"></div>
+    <div class="avka-grid-scan"></div>
+    <canvas id="avka-particles" class="w-full h-full opacity-60"></canvas>
+  </div>
+
+  <!-- Top Scroll Progress -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] w-0 z-50 bg-gradient-to-r from-gold-600 via-gold-400 to-gold-300 transition-[width] duration-150"></div>
+
+  <!-- Header -->
+  <header id="site-header" class="sticky top-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#/home" data-route="home" class="flex items-center group shrink-0">
+        <img
+          src="./assets/images/logo.jpeg"
+          alt="Avka Solutions Pvt. Ltd."
+          onerror="this.onerror=null;this.src='https://placehold.co/320x96/121216/D4AF37?text=AVKA+SOLUTIONS';"
+          class="h-12 w-36 sm:w-44 rounded-xl object-cover object-center bg-onyx border border-gold-500/30 shadow-lg transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-1 text-sm font-medium">
+        <a href="#/home" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-zinc-300 hover:text-gold-400">Home</a>
+        <a href="#/services" data-route="services" class="nav-link px-3.5 py-2 rounded-lg text-zinc-300 hover:text-gold-400">Services</a>
+        <a href="#/our-approach" data-route="our-approach" class="nav-link px-3.5 py-2 rounded-lg text-zinc-300 hover:text-gold-400">Our Approach</a>
+        <a href="#/about-us" data-route="about-us" class="nav-link px-3.5 py-2 rounded-lg text-zinc-300 hover:text-gold-400">About Us</a>
+        <a href="#/contact-us" data-route="contact-us" class="nav-link px-3.5 py-2 rounded-lg text-zinc-300 hover:text-gold-400">Contact Us</a>
+      </nav>
+
+      <!-- Right Actions: Start Project + Rounded Chatbot Button -->
+      <div class="flex items-center gap-3 relative">
+        <a href="#/contact-us" data-route="contact-us" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-gold text-obsidian font-bold text-sm">
+          <span>Start Project</span><span aria-hidden="true">→</span>
+        </a>
+
+        <!-- Rounded Chatbot Trigger & Dropdown Panel -->
+        <div id="avka-chatbot" class="relative">
+          <button
+            id="chat-toggle"
+            type="button"
+            title="Avka AI Assistant"
+            aria-label="Open Avka AI Assistant"
+            class="relative w-11 h-11 rounded-full btn-gold p-[2px] shadow-lg shadow-gold-500/25 flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105"
+          >
+            <span class="w-full h-full rounded-full overflow-hidden bg-obsidian flex items-center justify-center">
+              <img
+                src="./assets/images/logoavk.jpg"
+                alt="Avka AI"
+                onerror="this.onerror=null;this.src='https://placehold.co/64x64/121216/D4AF37?text=AI';"
+                class="w-full h-full avka-logo-mark"
+              />
+            </span>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-obsidian"></span>
+          </button>
+
+          <!-- Chat Panel drops down neatly from the navbar -->
+          <div
+            id="chat-panel"
+            class="hidden absolute right-0 top-14 w-80 sm:w-96 rounded-3xl bg-onyx/95 backdrop-blur-2xl border border-gold-400/45 shadow-2xl overflow-hidden z-50"
+          >
+            <div class="px-5 py-4 bg-gradient-to-r from-charcoal to-obsidian border-b border-gold-500/20 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full overflow-hidden bg-obsidian border border-gold-400/40 shrink-0">
+                  <img src="./assets/images/logoavk.jpg" alt="" class="w-full h-full avka-logo-mark" />
+                </span>
+                <div>
+                  <p class="text-sm font-extrabold text-white leading-tight">Avka Concierge AI</p>
+                  <p class="text-[11px] text-emerald-400">● Online</p>
+                </div>
+              </div>
+              <button id="chat-close" type="button" class="text-zinc-400 hover:text-gold-400 text-lg leading-none cursor-pointer">✕</button>
+            </div>
+
+            <div id="chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 text-sm">
+              <div class="rounded-2xl bg-charcoal border border-gold-500/20 p-3 text-zinc-200">
+                Welcome to <strong class="text-gold-400">Avka Solutions Pvt. Ltd.</strong> Ask about our services, approach, or contact details.
+              </div>
+            </div>
+
+            <div class="px-4 pb-2 flex flex-wrap gap-1.5">
+              <button type="button" data-q="Services" class="chat-chip px-2.5 py-1 rounded-full bg-obsidian border border-gold-500/25 text-[11px] text-gold-300 hover:border-gold-400 cursor-pointer">Services</button>
+              <button type="button" data-q="Contact & Address" class="chat-chip px-2.5 py-1 rounded-full bg-obsidian border border-gold-500/25 text-[11px] text-gold-300 hover:border-gold-400 cursor-pointer">Contact &amp; Address</button>
+              <button type="button" data-q="Approach" class="chat-chip px-2.5 py-1 rounded-full bg-obsidian border border-gold-500/25 text-[11px] text-gold-300 hover:border-gold-400 cursor-pointer">Approach</button>
+            </div>
+
+            <form id="chat-form" class="p-3 border-t border-gold-500/20 flex gap-2 bg-obsidian/80">
+              <input id="chat-input" type="text" placeholder="Ask anything..." class="flex-1 px-4 py-2.5 rounded-full bg-charcoal border border-gold-500/25 text-white text-sm focus:outline-none focus:border-gold-400" />
+              <button type="submit" class="px-4 py-2.5 rounded-full btn-gold text-obsidian font-bold text-sm cursor-pointer">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <button id="mobile-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl bg-onyx border border-gold-500/25 text-gold-400">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="hidden lg:hidden border-t border-gold-500/15 bg-onyx/95 px-4 py-4 space-y-1.5">
+      <a href="#/home" data-route="home" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-charcoal hover:text-gold-400">1. Home</a>
+      <a href="#/services" data-route="services" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-charcoal hover:text-gold-400">2. Services</a>
+      <a href="#/our-approach" data-route="our-approach" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-charcoal hover:text-gold-400">3. Our Approach</a>
+      <a href="#/about-us" data-route="about-us" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-charcoal hover:text-gold-400">4. About Us</a>
+      <a href="#/contact-us" data-route="contact-us" class="block px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:bg-charcoal hover:text-gold-400">5. Contact Us</a>
+    </div>
+  </header>
+  <!-- Dynamic Stage -->
+  <main id="view-stage" class="min-h-[72vh]" aria-live="polite"></main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gold-500/25 bg-onyx/95 backdrop-blur-xl py-12 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8 text-zinc-300">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl overflow-hidden bg-obsidian border border-gold-400/45 shadow-lg shadow-gold-500/15 shrink-0">
+          <img
+            src="./assets/images/logoavk.jpg"
+            alt="Avka Logo Icon"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/121216/D4AF37?text=A';"
+            class="w-full h-full avka-logo-mark"
+          />
+        </div>
+        <div>
+          <p class="avka-footer-title text-white font-extrabold tracking-wide">Avka Solutions Pvt. Ltd.</p>
+          <p class="avka-footer-copy text-gold-400/90 font-medium">Engineering Possibilities. Empowering Progress.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 font-semibold">
+        <a href="#/home" data-route="home" class="avka-footer-link hover:text-gold-400 transition-colors">Home</a>
+        <a href="#/services" data-route="services" class="avka-footer-link hover:text-gold-400 transition-colors">Services</a>
+        <a href="#/our-approach" data-route="our-approach" class="avka-footer-link hover:text-gold-400 transition-colors">Our Approach</a>
+        <a href="#/about-us" data-route="about-us" class="avka-footer-link hover:text-gold-400 transition-colors">About Us</a>
+        <a href="#/contact-us" data-route="contact-us" class="avka-footer-link hover:text-gold-400 transition-colors">Contact Us</a>
+      </div>
+
+      <p class="avka-footer-copy text-zinc-400 text-center lg:text-right">
+        © <span id="year"></span> Avka Solutions Pvt. Ltd.<br />
+        <span class="text-gold-400/85">Hyderabad, Telangana-500045</span>
+      </p>
+    </div>
+  </footer>
+
+  
+
+  <!-- Toast -->
+  <div id="avka-toast" class="fixed bottom-6 right-6 z-50 max-w-sm rounded-2xl bg-onyx/95 border border-gold-400/50 px-5 py-4 shadow-2xl translate-y-6 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span class="w-6 h-6 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+      <div>
+        <p id="toast-title" class="text-sm font-bold text-white"></p>
+        <p id="toast-body" class="text-xs text-zinc-300 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/router.js"></script>
 </body>
 </html>
