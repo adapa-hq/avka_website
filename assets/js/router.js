@@ -7,15 +7,19 @@
     'contact-us':   { file: './pages/contact-us.html',   title: 'Contact Us — Avka Solutions Pvt. Ltd.' },
   };
 
+  const HOME_STACK = ['home', 'services', 'our-approach', 'about-us', 'contact-us'];
+
   const cache = new Map();
   const stage = document.getElementById('view-stage');
   const progress = document.getElementById('scroll-progress');
   const drawer = document.getElementById('mobile-drawer');
   const toggleBtn = document.getElementById('mobile-toggle');
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   window.addEventListener('scroll', () => {
+    if (!progress) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
   }, { passive: true });
@@ -30,6 +34,7 @@
 
   window.avkaToast = (title, body) => {
     const el = document.getElementById('avka-toast');
+    if (!el) return;
     document.getElementById('toast-title').textContent = title;
     document.getElementById('toast-body').textContent = body;
     el.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
@@ -40,6 +45,7 @@
   };
 
   toggleBtn?.addEventListener('click', () => {
+    if (!drawer) return;
     const open = !drawer.classList.toggle('hidden');
     toggleBtn.setAttribute('aria-expanded', String(open));
   });
@@ -48,31 +54,44 @@
   const canvas = document.getElementById('avka-particles');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    let w, h, dots = [];
+    let w = 0;
+    let h = 0;
+    let dots = [];
+
     const resize = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
       dots = Array.from({ length: Math.min(48, Math.floor(w / 32)) }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
         r: Math.random() * 1.8 + 0.6,
       }));
     };
+
     resize();
     window.addEventListener('resize', resize);
+
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       dots.forEach((d, i) => {
         d.x = (d.x + d.vx + w) % w;
         d.y = (d.y + d.vy + h) % h;
         ctx.fillStyle = 'rgba(212, 175, 55, 0.55)';
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+
         for (let j = i + 1; j < dots.length; j++) {
           const dist = Math.hypot(d.x - dots[j].x, d.y - dots[j].y);
           if (dist < 125) {
             ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / 125) * 0.14})`;
             ctx.lineWidth = 0.8;
-            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(dots[j].x, dots[j].y); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.stroke();
           }
         }
       });
@@ -81,7 +100,7 @@
     draw();
   }
 
-  // Chatbot
+  // Navbar Chatbot
   const chatToggle = document.getElementById('chat-toggle');
   const chatPanel = document.getElementById('chat-panel');
   const chatClose = document.getElementById('chat-close');
@@ -91,7 +110,14 @@
 
   const replyFor = (q) => {
     const t = q.toLowerCase();
-    if (t.includes('contact') || t.includes('phone') || t.includes('number') || t.includes('email') || t.includes('address') || t.includes('hyd')) {
+    if (
+      t.includes('contact') ||
+      t.includes('phone') ||
+      t.includes('number') ||
+      t.includes('email') ||
+      t.includes('address') ||
+      t.includes('hyd')
+    ) {
       return 'Phone: 6301-504741 | Email: avkasolutionspvtltd@gmail.com | Office: Sri Krishna Nagar, Yousufguda, Khairatabad, Hyderabad, Telangana-500045.';
     }
     if (t.includes('service') || t.includes('stack') || t.includes('tech')) {
@@ -104,6 +130,7 @@
   };
 
   const pushMsg = (text, fromUser = false) => {
+    if (!chatMessages) return;
     const div = document.createElement('div');
     div.className = fromUser
       ? 'ml-auto max-w-[85%] rounded-2xl bg-gold-500 text-obsidian font-semibold px-3.5 py-2.5'
@@ -113,17 +140,21 @@
     chatMessages.scrollTop = chatMessages.scrollHeight;
   };
 
-  chatToggle?.addEventListener('click', () => chatPanel.classList.toggle('hidden'));
-  chatClose?.addEventListener('click', () => chatPanel.classList.add('hidden'));
+  chatToggle?.addEventListener('click', () => chatPanel?.classList.toggle('hidden'));
+  chatClose?.addEventListener('click', () => chatPanel?.classList.add('hidden'));
+
   document.querySelectorAll('.chat-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
-      pushMsg(chip.dataset.q, true);
-      setTimeout(() => pushMsg(replyFor(chip.dataset.q)), 200);
+      const q = chip.dataset.q || '';
+      if (!q) return;
+      pushMsg(q, true);
+      setTimeout(() => pushMsg(replyFor(q)), 200);
     });
   });
+
   chatForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const q = chatInput.value.trim();
+    const q = chatInput?.value.trim() || '';
     if (!q) return;
     pushMsg(q, true);
     chatInput.value = '';
@@ -144,6 +175,35 @@
     if (route === 'contact-us' && typeof window.__initAvkaContact === 'function') window.__initAvkaContact();
   }
 
+  async function fetchFragment(key) {
+    let html = cache.get(key);
+    if (!html) {
+      const res = await fetch(ROUTES[key].file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      html = await res.text();
+      cache.set(key, html);
+    }
+    return html;
+  }
+
+  function injectFragment(targetEl, html) {
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    const scripts = [...temp.querySelectorAll('script')];
+    scripts.forEach((s) => s.remove());
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'page-enter';
+    wrapper.innerHTML = temp.innerHTML;
+    targetEl.appendChild(wrapper);
+
+    scripts.forEach((oldScript) => {
+      const s = document.createElement('script');
+      s.textContent = oldScript.textContent;
+      targetEl.appendChild(s);
+    });
+  }
+
   async function navigate(routeKey) {
     const route = ROUTES[routeKey] ? routeKey : 'home';
     const meta = ROUTES[route];
@@ -151,33 +211,39 @@
     setActiveNav(route);
     drawer?.classList.add('hidden');
 
-    stage.innerHTML = `<div class="max-w-7xl mx-auto px-4 py-28 text-center"><div class="inline-block w-9 h-9 rounded-full border-2 border-gold-500/30 border-t-gold-400 animate-spin"></div></div>`;
+    stage.innerHTML = `
+      <div class="max-w-7xl mx-auto px-4 py-28 text-center">
+        <div class="inline-block w-9 h-9 rounded-full border-2 border-gold-500/30 border-t-gold-400 animate-spin"></div>
+      </div>
+    `;
 
     try {
-      let html = cache.get(route);
-      if (!html) {
-        const res = await fetch(meta.file, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        html = await res.text();
-        cache.set(route, html);
+      stage.innerHTML = '';
+
+      if (route === 'home') {
+        const fragments = await Promise.all(HOME_STACK.map((k) => fetchFragment(k)));
+        fragments.forEach((html, i) => {
+          const key = HOME_STACK[i];
+          const section = document.createElement('div');
+          section.id = `section-${key}`;
+          if (i > 0) section.className = 'border-t border-gold-500/15';
+          injectFragment(section, html);
+          stage.appendChild(section);
+        });
+        HOME_STACK.forEach((k) => hydratePage(k));
+      } else {
+        const html = await fetchFragment(route);
+        injectFragment(stage, html);
+        hydratePage(route);
       }
 
-      const temp = document.createElement('div');
-      temp.innerHTML = html;
-      const scripts = [...temp.querySelectorAll('script')];
-      scripts.forEach((s) => s.remove());
-
-      stage.innerHTML = `<div class="page-enter">${temp.innerHTML}</div>`;
-      scripts.forEach((oldScript) => {
-        const s = document.createElement('script');
-        s.textContent = oldScript.textContent;
-        stage.appendChild(s);
-      });
-
-      hydratePage(route);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
-      stage.innerHTML = `<div class="max-w-xl mx-auto my-24 p-8 rounded-2xl bg-onyx border border-gold-500/30 text-center text-sm text-zinc-300">Run via a local server (Live Server / <code>npx serve</code>). Error: ${err.message}</div>`;
+      stage.innerHTML = `
+        <div class="max-w-xl mx-auto my-24 p-8 rounded-2xl bg-onyx border border-gold-500/30 text-center text-sm text-zinc-300">
+          Run via a local server (Live Server / <code>npx serve</code>). Error: ${err.message}
+        </div>
+      `;
     }
   }
 
@@ -190,6 +256,9 @@
     navigate(target);
   });
 
-  window.addEventListener('hashchange', () => navigate(window.location.hash.replace(/^#\/?/, '') || 'home'));
+  window.addEventListener('hashchange', () => {
+    navigate(window.location.hash.replace(/^#\/?/, '') || 'home');
+  });
+
   navigate(window.location.hash.replace(/^#\/?/, '') || 'home');
 })();

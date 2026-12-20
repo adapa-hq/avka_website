@@ -76,7 +76,7 @@
           >
             <span class="w-full h-full rounded-full overflow-hidden bg-obsidian flex items-center justify-center">
               <img
-                src="./assets/images/logoavk.jpg"
+                src="./assets/images/chatbot.jpg"
                 alt="Avka AI"
                 onerror="this.onerror=null;this.src='https://placehold.co/64x64/121216/D4AF37?text=AI';"
                 class="w-full h-full avka-logo-mark"
@@ -93,7 +93,7 @@
             <div class="px-5 py-4 bg-gradient-to-r from-charcoal to-obsidian border-b border-gold-500/20 flex items-center justify-between">
               <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-full overflow-hidden bg-obsidian border border-gold-400/40 shrink-0">
-                  <img src="./assets/images/logoavk.jpg" alt="" class="w-full h-full avka-logo-mark" />
+                  <img src="./assets/images/chatbot.jpg" alt="" class="w-full h-full avka-logo-mark" />
                 </span>
                 <div>
                   <p class="text-sm font-extrabold text-white leading-tight">Avka Concierge AI</p>
@@ -137,39 +137,41 @@
   <!-- Dynamic Stage -->
   <main id="view-stage" class="min-h-[72vh]" aria-live="polite"></main>
 
-  <!-- Footer -->
-  <footer class="border-t border-gold-500/25 bg-onyx/95 backdrop-blur-xl py-12 mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8 text-zinc-300">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl overflow-hidden bg-obsidian border border-gold-400/45 shadow-lg shadow-gold-500/15 shrink-0">
+ <!-- Footer (Responsive on Mobile, Single-Row on Wide Desktop) -->
+  <footer class="border-t border-gold-500/25 bg-onyx/95 backdrop-blur-xl py-10 mt-16 overflow-x-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col xl:flex-row items-center justify-between gap-6 text-zinc-300">
+      <!-- Brand Block -->
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left min-w-0 max-w-full">
+        <div class="w-32 sm:w-36 h-12 sm:h-14 rounded-2xl overflow-hidden bg-obsidian border border-gold-400/45 shadow-lg shadow-gold-500/15 shrink-0">
           <img
-            src="./assets/images/logoavk.jpg"
-            alt="Avka Logo Icon"
-            onerror="this.onerror=null;this.src='https://placehold.co/96x96/121216/D4AF37?text=A';"
-            class="w-full h-full avka-logo-mark"
+            src="./assets/images/logo.jpeg"
+            alt="Avka Solutions Pvt. Ltd."
+            onerror="this.onerror=null;this.src='https://placehold.co/320x96/121216/D4AF37?text=AVKA+SOLUTIONS';"
+            class="h-full w-full object-cover object-center bg-onyx transition-transform duration-300 hover:scale-[1.03]"
           />
         </div>
-        <div>
-          <p class="avka-footer-title text-white font-extrabold tracking-wide">Avka Solutions Pvt. Ltd.</p>
-          <p class="avka-footer-copy text-gold-400/90 font-medium">Engineering Possibilities. Empowering Progress.</p>
+        <div class="min-w-0">
+          <p class="avka-footer-title text-white font-extrabold tracking-wide break-words">Avka Solutions Pvt. Ltd.</p>
+          <p class="avka-footer-copy text-gold-400/90 font-medium break-words">Engineering Possibilities. Empowering Progress.</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-6 font-semibold">
-        <a href="#/home" data-route="home" class="avka-footer-link hover:text-gold-400 transition-colors">Home</a>
-        <a href="#/services" data-route="services" class="avka-footer-link hover:text-gold-400 transition-colors">Services</a>
-        <a href="#/our-approach" data-route="our-approach" class="avka-footer-link hover:text-gold-400 transition-colors">Our Approach</a>
-        <a href="#/about-us" data-route="about-us" class="avka-footer-link hover:text-gold-400 transition-colors">About Us</a>
-        <a href="#/contact-us" data-route="contact-us" class="avka-footer-link hover:text-gold-400 transition-colors">Contact Us</a>
-      </div>
+      <!-- Nav Links: Wraps neatly on mobile, single line on desktop -->
+      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 xl:flex-nowrap xl:gap-6 font-semibold max-w-full">
+        <a href="#/home" data-route="home" class="avka-footer-link hover:text-gold-400 transition-colors xl:whitespace-nowrap">Home</a>
+        <a href="#/services" data-route="services" class="avka-footer-link hover:text-gold-400 transition-colors xl:whitespace-nowrap">Services</a>
+        <a href="#/our-approach" data-route="our-approach" class="avka-footer-link hover:text-gold-400 transition-colors xl:whitespace-nowrap">Our Approach</a>
+        <a href="#/about-us" data-route="about-us" class="avka-footer-link hover:text-gold-400 transition-colors xl:whitespace-nowrap">About Us</a>
+        <a href="#/contact-us" data-route="contact-us" class="avka-footer-link hover:text-gold-400 transition-colors xl:whitespace-nowrap">Contact Us</a>
+      </nav>
 
-      <p class="avka-footer-copy text-zinc-400 text-center lg:text-right">
+      <!-- Copyright & Location -->
+      <p class="avka-footer-copy text-zinc-400 text-center xl:text-right xl:shrink-0 xl:whitespace-nowrap">
         © <span id="year"></span> Avka Solutions Pvt. Ltd.<br />
         <span class="text-gold-400/85">Hyderabad, Telangana-500045</span>
       </p>
     </div>
   </footer>
-
   
 
   <!-- Toast -->
